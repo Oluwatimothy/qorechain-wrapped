@@ -32,7 +32,7 @@ export const Card = forwardRef<HTMLDivElement, { w: Wrapped; net: NetworkKey; se
       </div>
       <div className="card__persona">
         <small>Persona</small>
-        <b>The {w.persona}</b>
+        <b style={{ fontSize: w.persona.length > 8 ? 36 : 46 }}>The {w.persona}</b>
       </div>
       <div className="card__stats">
         {stats.map(([k, v]) => (

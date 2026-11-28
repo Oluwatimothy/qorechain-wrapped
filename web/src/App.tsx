@@ -4,6 +4,7 @@ import { checkSeal, history, isAddress, latestHeight, NETWORKS, normalize, SEAL_
 import { fingerprint, PERSONAS, sealLine, stampMemo, wrap, type Persona, type Wrapped } from "./lib/stats";
 import { connect, hasQorex, seal, stamp } from "./lib/qorex";
 import { shortAddr } from "./lib/format";
+import { cardFontCSS } from "./lib/fonts";
 import { Bow, Paper } from "./components/Gift";
 import { Story } from "./components/Story";
 import { Card } from "./components/Card";
@@ -124,7 +125,9 @@ export function App(): JSX.Element {
 
   async function saveImage() {
     if (!exportRef.current || !w) return;
-    const png = await toPng(exportRef.current, { pixelRatio: 2.7, cacheBust: true });
+    const fontEmbedCSS = await cardFontCSS().catch(() => undefined);
+    await document.fonts.ready;
+    const png = await toPng(exportRef.current, { pixelRatio: 2.7, cacheBust: true, fontEmbedCSS });
     const a = document.createElement("a");
     a.href = png;
     a.download = `qorechain-wrapped-${w.address.slice(0, 10)}.png`;
