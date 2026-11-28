@@ -52,14 +52,17 @@ qorechain-wrapped/v1 diana qor1n4vnw… txs 18 quantum-safe 12 swaps 12 persona 
 
 ```bash
 cd web && npm install && npm run dev        # http://localhost:5175 (REST for both networks proxied)
-npm test                                    # 17 tests for the story engine
-cd contracts && npm install && forge test   # 12 tests, incl. fuzzing
+npm test                                    # 29 tests: story engine, chain reads, wall, formatting, fonts
+cd contracts && npm install && forge test   # 17 tests, incl. fuzzing
 ```
 
 ## Tests
 
 - `web/src/lib/stats.test.ts`, 17 tests on fixtures shaped like the chain's REST answers: hybrid detection, deployments vs calls, `uqor` + `aqor` fees, merging both result sets without double counting, failed transactions excluded, first move and quantum-safe day, signature bytes, streaks with gaps, months, swaps and pools, QOR in and out, top people, every persona rule, readiness with an open window, the exact seal line, fingerprints and stamp memos.
-- `contracts/test/WrappedSeal.t.sol`, 12 tests: the signed bytes, valid / bad signature / other summary / other chain id, key not registered / no possession proof / wrong algorithm or length, malformed input, inactive precompiles, and two fuzz properties (any change to the summary breaks the seal; `check` never reverts).
+- `web/src/lib/chain.test.ts`, 6 tests with a mocked REST API: address checks, explorer links per network, paging both history queries up to the chain's total and merging them oldest first, mainnet read through its own proxy, and the wall keeping only stamps signed by the card's owner (forged, failed and plain transfers are dropped).
+- `web/src/lib/format.test.ts`, 5 tests: token names, QOR amounts from 0 to millions, UTC dates, first-transaction wording, signature bytes in tweets, short addresses.
+- `web/src/lib/fonts.test.ts`, 1 test: the card's export fonts keep only latin faces, inline every file as a data URL, and are fetched once.
+- `contracts/test/WrappedSeal.t.sol`, 17 tests: the signed bytes, the constructor guard, a summary at exactly 1,024 bytes, signatures one byte short or long, the exact line the web app builds, valid / bad signature / other summary / other chain id, key not registered / no possession proof / wrong algorithm or length, malformed input, inactive precompiles, and three fuzz properties (any change to the summary breaks the seal; any wrong signature length is malformed; `check` never reverts).
 
 ## Design
 

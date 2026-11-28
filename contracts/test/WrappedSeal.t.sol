@@ -153,4 +153,43 @@ contract WrappedSealTest is Test {
     function testFuzz_neverReverts(address a, bytes calldata s, string calldata m) public view {
         seal.check(a, m, s);
     }
+
+    function test_constructor_needsAChainId() public {
+        vm.expectRevert(bytes("chain"));
+        new WrappedSeal("");
+    }
+
+    function test_summaryAtTheLimitIsChecked() public {
+        bytes memory b = new bytes(1024);
+        for (uint256 i; i < b.length; i++) b[i] = "x";
+        string memory atLimit = string(b);
+        verifier.expect(sig, seal.signedBytes(atLimit));
+        (uint8 s,) = seal.check(OWNER, atLimit, sig);
+        assertEq(s, seal.VALID());
+    }
+
+    function test_signatureOneByteOff_isMalformed() public view {
+        (uint8 s,) = seal.check(OWNER, SUMMARY, new bytes(4626));
+        assertEq(s, seal.MALFORMED());
+        (s,) = seal.check(OWNER, SUMMARY, new bytes(4628));
+        assertEq(s, seal.MALFORMED());
+    }
+
+    /// The exact line the web app builds (stats.ts sealLine), persona included.
+    function test_webAppSealLine_verifies() public {
+        string memory line =
+            "qorechain-wrapped/v1 diana qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55 txs 2 quantum-safe 1 swaps 3 persona Trader since 2026-11-27 height 10901277";
+        verifier.expect(sig, seal.signedBytes(line));
+        (uint8 s,) = seal.check(OWNER, line, sig);
+        assertEq(s, seal.VALID());
+        (s,) = seal.check(OWNER, SUMMARY, sig); // the old line no longer matches
+        assertEq(s, seal.BAD_SIGNATURE());
+    }
+
+    function testFuzz_wrongSignatureLength_isAlwaysMalformed(uint16 len) public view {
+        vm.assume(len != 4627);
+        (uint8 s, bytes32 k) = seal.check(OWNER, SUMMARY, new bytes(len));
+        assertEq(s, seal.MALFORMED());
+        assertEq(k, bytes32(0));
+    }
 }
