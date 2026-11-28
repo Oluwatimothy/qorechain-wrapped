@@ -55,12 +55,17 @@ async function search(net: Network, query: string, cap: number, onPage?: (n: num
   return out.slice(0, cap);
 }
 
-export const isAddress = (a: string) => /^qor1[02-9ac-hj-np-z]{38,58}$/.test(a.trim()) || /^0x[0-9a-fA-F]{40}$/.test(a.trim());
+/** qor1 (bech32: all lower or all upper case, never mixed, as in QR codes) or 0x. */
+export const isAddress = (a: string) => {
+  const s = a.trim();
+  const bech = s === s.toUpperCase() ? s.toLowerCase() : s;
+  return /^qor1[02-9ac-hj-np-z]{38,58}$/.test(bech) || /^0x[0-9a-fA-F]{40}$/.test(s);
+};
 
 /** Accept qor1 or 0x; QoreChain's two encodings of the same 20 bytes. */
 export async function normalize(a: string): Promise<string> {
   const s = a.trim();
-  if (s.startsWith("qor1")) return s.toLowerCase();
+  if (/^qor1/i.test(s)) return s.toLowerCase();
   const { evmToQor } = await import("@qorechain/sdk");
   return evmToQor(s);
 }
