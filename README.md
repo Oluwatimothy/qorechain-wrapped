@@ -1,8 +1,10 @@
 # QoreChain Wrapped
 
+[![Built on QoreChain](https://build.qorechain.io/badge/qorechain-wrapped.svg)](https://build.qorechain.io/p/qorechain-wrapped) [![ci](https://github.com/Oluwatimothy/qorechain-wrapped/actions/workflows/ci.yml/badge.svg)](https://github.com/Oluwatimothy/qorechain-wrapped/actions/workflows/ci.yml)
+
 **Your year on QoreChain came wrapped.** Paste any QoreChain address, or connect QoreX, and your 2026 plays back as a story: your first move, how many transactions you signed, how many carried a **quantum-safe ML-DSA-87 signature**, the day you went quantum-safe, swaps, contracts shipped, light-node heartbeats, the people you moved value with, and your QoreChain persona. Then **seal** your card with your quantum-safe key (checked on chain by the `WrappedSeal` contract) and **stamp** it on a public wall with a hybrid-signed transaction.
 
-**Live app:** [qorechain-wrapped.vercel.app](https://qorechain-wrapped.vercel.app) · Category: **Quantum Pass** · Testnet `qorechain-diana` (reads mainnet too) · License: MIT
+**Live app:** [qorechain-wrapped.vercel.app](https://qorechain-wrapped.vercel.app) · **Demo video (2:20):** [on X](https://x.com/Tim_0x1/status/2126618035897192611) · **Project page:** [build.qorechain.io/p/qorechain-wrapped](https://build.qorechain.io/p/qorechain-wrapped) · Category: **Quantum Pass** · Testnet `qorechain-diana` (reads mainnet too) · License: MIT
 
 ![QoreChain Wrapped](docs/cover.png)
 
