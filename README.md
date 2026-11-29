@@ -15,6 +15,7 @@
 1. Open the live app and click **Peek inside one** (a mainnet node runner, a testnet builder, a testnet trader). No wallet needed.
 2. Tap through the story (arrows, tap left/right, space to pause).
 3. On the last slide: **Save image**, **Share on X**, and, for your own address with QoreX on testnet, **Seal** then **Stamp**.
+4. Or check the contract and the stamp wall without a browser or a wallet: `cd contracts && npm install && npm run verify` (see below). CI runs it on every push and weekly.
 
 ## Quantum Pass requirements, with proof
 
@@ -52,8 +53,21 @@ qorechain-wrapped/v1 diana qor1n4vnw… txs 18 quantum-safe 12 swaps 12 persona 
 
 ```bash
 cd web && npm install && npm run dev        # http://localhost:5175 (REST for both networks proxied)
-npm test                                    # 61 tests: story engine, real ML-DSA-87 seals, personas, chain reads, wall, QoreX, formatting, fonts
+npm test                                    # 62 tests: story engine, real ML-DSA-87 seals, personas, chain reads, wall, QoreX, formatting, fonts
 cd contracts && npm install && forge test   # 17 tests, incl. fuzzing
+npm run verify                              # re-verify WrappedSeal and every stamp on testnet: read-only, no keys
+```
+
+`npm run verify` probes the deployed WrappedSeal live (a bad request is `MALFORMED`, an account without an ML-DSA-87 key gets `NO_TRUSTED_KEY`, a registered account with a fake signature gets `BAD_SIGNATURE`, so both precompiles really answer), then audits every transfer to the stamp wall: a stamp counts only if it succeeded, its memo parses, the signer stamps their **own** card, it pays exactly 0.001 QOR, it carries the `PQCHybridSignature` extension and the chain logged `pqc_hybrid_verify = verified` for that signer. Output today:
+
+```
+  ok   a registered account with a fake signature gets BAD_SIGNATURE (pqcKeyStatus and pqcVerify both answered)
+5 transfer(s) to the wall
+  ok   534DFCE074… 2026-11-28 Trader by qor1n4vnwzvd…: hybrid-signed (secp256k1 + ML-DSA-87), verified
+  …
+  ok   E8610DCC3B… 2026-11-28 Founder by qor1drjmey88…: hybrid-signed (secp256k1 + ML-DSA-87), verified
+5 valid stamp(s) from 2 account(s)
+All checks passed.
 ```
 
 ## Tests

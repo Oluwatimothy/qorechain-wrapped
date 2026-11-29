@@ -37,6 +37,14 @@ describe("reading one transaction", () => {
     expect(toRecord(tx("2026-11-27T19:42:44Z", [register]), true).hybrid).toBe(false);
   });
 
+  it("finds the hybrid signature where QoreX actually puts it: extension_options (as in stamp E8610DCC3B…)", () => {
+    const t = tx("2026-11-28T21:40:00Z", [send(FRIEND, ME, 1000)]);
+    t.tx.body.extension_options = HYBRID;
+    expect(toRecord(t, true).hybrid).toBe(true);
+    t.tx.body.extension_options = [{ "@type": "/cosmos.evm.vm.v1.ExtensionOptionsEthereumTx" }];
+    expect(toRecord(t, true).hybrid).toBe(false);
+  });
+
   it("tells an EVM deployment (no recipient) from an EVM call", () => {
     expect(toRecord(tx("2026-11-27T21:10:00Z", [evmTx], { events: ethEvent(false) }), true).evmDeploys).toBe(1);
     const call = toRecord(tx("2026-11-27T21:12:00Z", [evmTx], { events: ethEvent(true) }), true);
