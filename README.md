@@ -53,7 +53,7 @@ qorechain-wrapped/v1 diana qor1n4vnw… txs 18 quantum-safe 12 swaps 12 persona 
 
 ```bash
 cd web && npm install && npm run dev        # http://localhost:5175 (REST for both networks proxied)
-npm test                                    # 62 tests: story engine, real ML-DSA-87 seals, personas, chain reads, wall, QoreX, formatting, fonts
+npm test                                    # 71 tests: story engine, real ML-DSA-87 seals, personas, chain reads, wall, QoreX, formatting, fonts
 cd contracts && npm install && forge test   # 17 tests, incl. fuzzing
 npm run verify                              # re-verify WrappedSeal and every stamp on testnet: read-only, no keys
 ```
@@ -73,7 +73,7 @@ All checks passed.
 ## Tests
 
 - `web/src/lib/stats.test.ts`, 17 tests on fixtures shaped like the chain's REST answers: hybrid detection, deployments vs calls, `uqor` + `aqor` fees, merging both result sets without double counting, failed transactions excluded, first move and quantum-safe day, signature bytes, streaks with gaps, months, swaps and pools, QOR in and out, top people, every persona rule, readiness with an open window, the exact seal line, fingerprints and stamp memos.
-- `web/src/lib/chain.test.ts`, 5 tests with a mocked REST API: address checks, explorer links per network, paging both history queries up to the chain's total and merging them oldest first, mainnet read through its own proxy, and the wall keeping only stamps signed by the card's owner (forged, failed and plain transfers are dropped).
+- `web/src/lib/chain.test.ts`, 14 tests with a mocked REST API: address checks, explorer links per network, paging both history queries up to the chain's total and merging them oldest first, mainnet read through its own proxy, and the stamp rules: a stamp counts only if it succeeded, pays exactly 0.001 QOR to the wall, stamps the signer's **own** card, carries the `PQCHybridSignature` extension and has a `pqc_hybrid_verify = verified` log for that signer (eight ways to fail, each tested; fixtures shaped like the real stamp `E8610DCC3B…`). The web app and `npm run verify` apply the same rules.
 - `web/src/lib/seal.test.ts`, 19 tests: the seal signed and checked with a **real ML-DSA-87 key** over the exact bytes WrappedSeal rebuilds (4,627 bytes; broken by any changed number or persona, by another chain id or another key; same line for the same history), every persona surviving the seal line and stamp memo as one token, distinct persona colours, look-alike stamp memos rejected, persona rules in priority order with exact thresholds, and heartbeats and staking read from real message names (failed ones excluded).
 - `web/src/lib/qorex.test.ts`, 8 tests with a mocked QoreX: missing QoreX, mainnet and declined requests explained in plain words, sealing the exact card line on testnet, refusing an answer without the ML-DSA-87 half, and the stamp decoded back to exactly 0.001 QOR from the owner to the wall with the card's memo (refusals surface the chain's log or code).
 - `web/src/lib/chain.more.test.ts`, 5 tests: 0x and all-upper-case qor1 addresses resolve to the same account (mixed case rejected, as bech32 requires), the latest height per network through its own proxy, the seal outcomes in the contract's order, and `checkSeal` calling WrappedSeal with the account's EVM address, the line and the signature over a mocked RPC.

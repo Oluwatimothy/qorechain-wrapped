@@ -130,17 +130,29 @@ export interface Stamp {
   from: string;
 }
 
+/**
+ * A wall transaction counts as a stamp only if: it succeeded; it is one transfer of exactly
+ * 0.001 QOR to the wall; its memo is a stamp; the signer stamps their OWN card; it carries the
+ * PQCHybridSignature extension; and the chain logged pqc_hybrid_verify = verified for the signer.
+ * (contracts/scripts/verify.ts applies the same rules from Node.)
+ */
+export function stampFromTx(t: RawTx): Stamp | null {
+  if (t.code !== 0 || t.tx.body.messages.length !== 1) return null;
+  const s = parseStamp(t.tx.body.memo ?? "");
+  const m = t.tx.body.messages[0] as { "@type"?: string; from_address?: string; to_address?: string; amount?: { denom: string; amount: string }[] };
+  if (!s || m["@type"] !== "/cosmos.bank.v1beta1.MsgSend" || m.to_address !== WALL_ADDRESS || s.address !== m.from_address) return null;
+  if (m.amount?.length !== 1 || m.amount[0].denom !== "uqor" || BigInt(m.amount[0].amount) !== STAMP_UQOR) return null;
+  const ext = [...(t.tx.body.extension_options ?? []), ...(t.tx.body.non_critical_extension_options ?? [])];
+  if (!ext.some((e) => /PQCHybridSignature/.test(e["@type"] ?? ""))) return null;
+  const hv = (t.events ?? []).find((e) => e.type === "pqc_hybrid_verify");
+  const attr = (k: string) => hv?.attributes.find((a) => a.key === k)?.value;
+  if (attr("status") !== "verified" || attr("address") !== m.from_address) return null;
+  return { ...s, hash: t.txhash, time: new Date(t.timestamp), from: m.from_address };
+}
+
 export async function wall(limit = 40): Promise<Stamp[]> {
   const net = NETWORKS.diana;
   const q = encodeURIComponent(`transfer.recipient='${WALL_ADDRESS}'`);
   const r = await getJson<TxSearch>(net, `/cosmos/tx/v1beta1/txs?query=${q}&order_by=ORDER_BY_DESC&limit=${limit}`);
-  const out: Stamp[] = [];
-  for (const t of r.tx_responses ?? []) {
-    if (t.code !== 0) continue;
-    const s = parseStamp(t.tx.body.memo ?? "");
-    const from = String((t.tx.body.messages[0] as { from_address?: string })?.from_address ?? "");
-    // A stamp counts only when the signer stamps its own card.
-    if (s && s.address === from) out.push({ ...s, hash: t.txhash, time: new Date(t.timestamp), from });
-  }
-  return out;
+  return (r.tx_responses ?? []).map(stampFromTx).filter((x): x is Stamp => x !== null);
 }

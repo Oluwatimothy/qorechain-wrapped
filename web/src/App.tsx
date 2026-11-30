@@ -293,7 +293,7 @@ export function App(): JSX.Element {
           <div className="wall__head">
             <p className="eyebrow">Posted on chain</p>
             <h2 id="wall-h">The wall of stamps</h2>
-            <p className="sub">Every card here was sealed by its owner’s ML-DSA-87 key and stamped with a hybrid-signed transaction. Nobody can stamp a card for someone else.</p>
+            <p className="sub">Every stamp here is a transaction from the card’s own account, signed with its ordinary key and its ML-DSA-87 key together, and verified by the chain. Nobody can stamp a card for someone else, and a stamp the chain did not verify is not shown.</p>
           </div>
           {!stamps ? (
             <p className="sub">Reading the wall…</p>

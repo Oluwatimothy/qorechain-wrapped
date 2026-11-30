@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { history, isAddress, NETWORKS, txUrl, wall, WALL_ADDRESS } from "./chain";
+import { history, isAddress, NETWORKS, stampFromTx, txUrl, wall, WALL_ADDRESS } from "./chain";
 
 afterEach(() => vi.unstubAllGlobals());
 const ME = "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55";
@@ -57,25 +57,38 @@ describe("history: reading an account across pages", () => {
   });
 });
 
-describe("the wall only shows stamps by the card's owner", () => {
-  it("keeps valid self-stamps, drops forged, failed and unrelated transfers", async () => {
-    const memo = (a: string) => `qorechain-wrapped/v1 stamp diana ${a} Trader 4dac08b241f45d8b`;
-    const send = (from: string) => ({ "@type": "/cosmos.bank.v1beta1.MsgSend", from_address: from, to_address: WALL_ADDRESS, amount: [] });
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () =>
-        ok({
-          tx_responses: [
-            raw("OK1", "2026-11-28T10:00:00Z", send(ME), memo(ME)),
-            raw("FORGED", "2026-11-28T10:01:00Z", send("qor1attacker"), memo(ME)), // stamps someone else's card
-            raw("FAILED", "2026-11-28T10:02:00Z", send(ME), memo(ME), 5),
-            raw("NOTE", "2026-11-28T10:03:00Z", send(ME), "thanks!"),
-          ],
-        }),
-      ),
-    );
-    const s = await wall();
-    expect(s.map((x) => x.hash)).toEqual(["OK1"]);
-    expect(s[0]).toMatchObject({ address: ME, persona: "Trader", network: "diana", fp: "4dac08b241f45d8b" });
+describe("the wall only shows real stamps", () => {
+  const memo = (a: string) => `qorechain-wrapped/v1 stamp diana ${a} Trader 4dac08b241f45d8b`;
+  const send = (from: string, amount = "1000", to = WALL_ADDRESS) => ({ "@type": "/cosmos.bank.v1beta1.MsgSend", from_address: from, to_address: to, amount: [{ denom: "uqor", amount }] });
+  /** Shaped like stamp E8610DCC3B… on diana: the hybrid signature sits in extension_options. */
+  const stampTx = (hash: string, from: string, opts: { memo?: string; amount?: string; code?: number; hybrid?: boolean; verified?: string; verifiedFor?: string; to?: string } = {}) => {
+    const t = raw(hash, "2026-11-28T10:00:00Z", send(from, opts.amount, opts.to), opts.memo ?? memo(from), opts.code ?? 0);
+    (t.tx.body as Record<string, unknown>).extension_options = opts.hybrid === false ? [] : [{ "@type": "/qorechain.pqc.v1.PQCHybridSignature" }];
+    (t as Record<string, unknown>).events = [
+      { type: "pqc_hybrid_verify", attributes: [{ key: "address", value: opts.verifiedFor ?? from }, { key: "algorithm_id", value: "dilithium5" }, { key: "status", value: opts.verified ?? "verified" }] },
+    ];
+    return t;
+  };
+
+  it("accepts a hybrid-signed, chain-verified 0.001 QOR stamp of the signer's own card", () => {
+    expect(stampFromTx(stampTx("OK", ME) as never)).toMatchObject({ hash: "OK", address: ME, persona: "Trader", network: "diana", fp: "4dac08b241f45d8b" });
+  });
+
+  it.each([
+    ["someone else's card", stampTx("X", "qor1attacker", { memo: memo(ME) })],
+    ["a failed transaction", stampTx("X", ME, { code: 5 })],
+    ["a plain note", stampTx("X", ME, { memo: "thanks!" })],
+    ["no hybrid signature", stampTx("X", ME, { hybrid: false })],
+    ["a hybrid signature the chain did not verify", stampTx("X", ME, { verified: "failed" })],
+    ["a verification logged for another account", stampTx("X", ME, { verifiedFor: "qor1other" })],
+    ["the wrong amount", stampTx("X", ME, { amount: "999" })],
+    ["a transfer to somewhere else", stampTx("X", ME, { to: "qor1elsewhere" })],
+  ])("rejects %s", (_why, t) => {
+    expect(stampFromTx(t as never)).toBeNull();
+  });
+
+  it("wall() keeps only the valid ones, in the order the chain returns them", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ok({ tx_responses: [stampTx("A", ME), stampTx("B", ME, { hybrid: false }), stampTx("C", ME)] })));
+    expect((await wall()).map((x) => x.hash)).toEqual(["A", "C"]);
   });
 });
