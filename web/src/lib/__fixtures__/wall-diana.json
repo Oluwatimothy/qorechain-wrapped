@@ -1,0 +1,412 @@
+[
+ {
+  "txhash": "E8610DCC3BC054738CB130C2ADF4733126D4E1866E0813B1451B5AF8B8AFA06B",
+  "height": "10929018",
+  "timestamp": "2026-11-28T20:14:43Z",
+  "code": 0,
+  "events": [
+   {
+    "type": "pqc_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1drjmey88nldc5zztyqtpq3unncgsf9gdc40345",
+      "index": true
+     },
+     {
+      "key": "key_type",
+      "value": "hybrid",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "hybrid_mode",
+      "value": "required",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "algorithm_active",
+      "index": true
+     }
+    ]
+   },
+   {
+    "type": "pqc_hybrid_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1drjmey88nldc5zztyqtpq3unncgsf9gdc40345",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "verified",
+      "index": true
+     }
+    ]
+   }
+  ],
+  "tx": {
+   "body": {
+    "messages": [
+     {
+      "@type": "/cosmos.bank.v1beta1.MsgSend",
+      "from_address": "qor1drjmey88nldc5zztyqtpq3unncgsf9gdc40345",
+      "to_address": "qor1hc68665nxvslxa527ec6gzv4kzmy9n8qcelxtd",
+      "amount": [
+       {
+        "denom": "uqor",
+        "amount": "1000"
+       }
+      ]
+     }
+    ],
+    "memo": "qorechain-wrapped/v1 stamp diana qor1drjmey88nldc5zztyqtpq3unncgsf9gdc40345 Founder 53b5fcd1bd35a772",
+    "extension_options": [
+     {
+      "@type": "/qorechain.pqc.v1.PQCHybridSignature"
+     }
+    ],
+    "non_critical_extension_options": []
+   }
+  }
+ },
+ {
+  "txhash": "ED9B5052484C4748A24B435F111B5E0EB20AB0CAD6CF62C01E07B0FD36A2D947",
+  "height": "10902750",
+  "timestamp": "2026-11-28T09:46:46Z",
+  "code": 0,
+  "events": [
+   {
+    "type": "pqc_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "index": true
+     },
+     {
+      "key": "key_type",
+      "value": "hybrid",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "hybrid_mode",
+      "value": "required",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "algorithm_active",
+      "index": true
+     }
+    ]
+   },
+   {
+    "type": "pqc_hybrid_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "verified",
+      "index": true
+     }
+    ]
+   }
+  ],
+  "tx": {
+   "body": {
+    "messages": [
+     {
+      "@type": "/cosmos.bank.v1beta1.MsgSend",
+      "from_address": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "to_address": "qor1hc68665nxvslxa527ec6gzv4kzmy9n8qcelxtd",
+      "amount": [
+       {
+        "denom": "uqor",
+        "amount": "1000"
+       }
+      ]
+     }
+    ],
+    "memo": "qorechain-wrapped/v1 stamp diana qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55 Trader ed4c316437a7ca05",
+    "extension_options": [
+     {
+      "@type": "/qorechain.pqc.v1.PQCHybridSignature"
+     }
+    ],
+    "non_critical_extension_options": []
+   }
+  }
+ },
+ {
+  "txhash": "B09E2E3E527645E0874BF895A5AB86EFA301CF9EA2F4A0C11B87D51505BF7D23",
+  "height": "10902023",
+  "timestamp": "2026-11-28T09:29:28Z",
+  "code": 0,
+  "events": [
+   {
+    "type": "pqc_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "index": true
+     },
+     {
+      "key": "key_type",
+      "value": "hybrid",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "hybrid_mode",
+      "value": "required",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "algorithm_active",
+      "index": true
+     }
+    ]
+   },
+   {
+    "type": "pqc_hybrid_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "verified",
+      "index": true
+     }
+    ]
+   }
+  ],
+  "tx": {
+   "body": {
+    "messages": [
+     {
+      "@type": "/cosmos.bank.v1beta1.MsgSend",
+      "from_address": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "to_address": "qor1hc68665nxvslxa527ec6gzv4kzmy9n8qcelxtd",
+      "amount": [
+       {
+        "denom": "uqor",
+        "amount": "1000"
+       }
+      ]
+     }
+    ],
+    "memo": "qorechain-wrapped/v1 stamp diana qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55 Trader f152089682c34cac",
+    "extension_options": [
+     {
+      "@type": "/qorechain.pqc.v1.PQCHybridSignature"
+     }
+    ],
+    "non_critical_extension_options": []
+   }
+  }
+ },
+ {
+  "txhash": "2AF1CFA26A4F882D2D2AF56F32EF7B1919D61BD6C76A7D1DB072B47E0A49A9F1",
+  "height": "10901753",
+  "timestamp": "2026-11-28T09:23:04Z",
+  "code": 0,
+  "events": [
+   {
+    "type": "pqc_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "index": true
+     },
+     {
+      "key": "key_type",
+      "value": "hybrid",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "hybrid_mode",
+      "value": "required",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "algorithm_active",
+      "index": true
+     }
+    ]
+   },
+   {
+    "type": "pqc_hybrid_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "verified",
+      "index": true
+     }
+    ]
+   }
+  ],
+  "tx": {
+   "body": {
+    "messages": [
+     {
+      "@type": "/cosmos.bank.v1beta1.MsgSend",
+      "from_address": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "to_address": "qor1hc68665nxvslxa527ec6gzv4kzmy9n8qcelxtd",
+      "amount": [
+       {
+        "denom": "uqor",
+        "amount": "1000"
+       }
+      ]
+     }
+    ],
+    "memo": "qorechain-wrapped/v1 stamp diana qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55 Trader 0c0d80e255b657c8",
+    "extension_options": [
+     {
+      "@type": "/qorechain.pqc.v1.PQCHybridSignature"
+     }
+    ],
+    "non_critical_extension_options": []
+   }
+  }
+ },
+ {
+  "txhash": "534DFCE07447CF3CE115535E13930D5202D7F2C561E35F93708B1AB842C9AA02",
+  "height": "10901303",
+  "timestamp": "2026-11-28T09:12:22Z",
+  "code": 0,
+  "events": [
+   {
+    "type": "pqc_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "index": true
+     },
+     {
+      "key": "key_type",
+      "value": "hybrid",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "hybrid_mode",
+      "value": "required",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "algorithm_active",
+      "index": true
+     }
+    ]
+   },
+   {
+    "type": "pqc_hybrid_verify",
+    "attributes": [
+     {
+      "key": "address",
+      "value": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "index": true
+     },
+     {
+      "key": "algorithm_id",
+      "value": "dilithium5",
+      "index": true
+     },
+     {
+      "key": "status",
+      "value": "verified",
+      "index": true
+     }
+    ]
+   }
+  ],
+  "tx": {
+   "body": {
+    "messages": [
+     {
+      "@type": "/cosmos.bank.v1beta1.MsgSend",
+      "from_address": "qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55",
+      "to_address": "qor1hc68665nxvslxa527ec6gzv4kzmy9n8qcelxtd",
+      "amount": [
+       {
+        "denom": "uqor",
+        "amount": "1000"
+       }
+      ]
+     }
+    ],
+    "memo": "qorechain-wrapped/v1 stamp diana qor1n4vnwzvdkaw898ntcpf9fpxclkenp9n4tfnh55 Trader 4dac08b241f45d8b",
+    "extension_options": [
+     {
+      "@type": "/qorechain.pqc.v1.PQCHybridSignature"
+     }
+    ],
+    "non_critical_extension_options": []
+   }
+  }
+ }
+]
