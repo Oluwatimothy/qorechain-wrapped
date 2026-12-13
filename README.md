@@ -26,7 +26,7 @@
 | Deploy on testnet | `WrappedSeal` at [`0xBE347d6a933321F3768aF671a40995B0b642CCe0`](https://explore.qore.network/address/0xBE347d6a933321F3768aF671a40995B0b642CCe0) | deploy tx `0x2f22e31b8eca96b634c063d3a68c9cba613b2b1078049e74b47026aa7573228d` |
 | A hybrid-signed transaction | Every **stamp** is a QoreX transfer signed with secp256k1 + ML-DSA-87 | first stamp: [`534DFCE0…C9AA02`](https://explore.qore.network/tx/534DFCE07447CF3CE115535E13930D5202D7F2C561E35F93708B1AB842C9AA02) |
 
-## How it works
+## How it works.
 
 **Reading the year.** Two event queries against QoreChain's REST API (`message.sender='<address>'` and `transfer.recipient='<address>'`), paged and merged, oldest first. A pure engine ([`web/src/lib/stats.ts`](web/src/lib/stats.ts)) turns them into the story:
 
